@@ -1,8 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { Activity, Route, Globe, Network, ShieldCheck, ArrowRight } from 'lucide-react';
+import { Activity, Route, Globe, Network, ShieldCheck, ArrowRight, Layers } from 'lucide-react';
 import { useLang } from '@/context/LanguageContext';
+import QuizWidget from '@/components/QuizWidget';
 import styles from './page.module.css';
 
 export default function Home() {
@@ -13,14 +14,23 @@ export default function Home() {
     { title: t.nav.traceroute, icon: <Route size={32} />, desc: t.home.tracerouteDesc, path: '/traceroute', color: '#bc8cff' },
     { title: t.nav.nslookup, icon: <Globe size={32} />, desc: t.home.nslookupDesc, path: '/nslookup', color: '#3fb950' },
     { title: t.nav.netstat, icon: <Network size={32} />, desc: t.home.netstatDesc, path: '/netstat', color: '#ff7b72' },
+    { title: t.nav.tcpIp, icon: <Layers size={32} />, desc: t.tcpIp.subtitle, path: '/tcp-ip', color: '#bc8cff' },
+    { title: t.nav.simulation, icon: <Activity size={32} />, desc: t.simulation.subtitle, path: '/simulation', color: '#ffbd2e' },
   ];
 
   return (
     <div className="container fade-in">
-      <header className="page-header">
-        <h1>{t.home.title}</h1>
-        <p>{t.home.subtitle}</p>
-      </header>
+      <div className="bg-decoration">
+        <div className="blob blob-1"></div>
+        <div className="blob blob-2"></div>
+      </div>
+      <section className={styles.significanceSection}>
+        <div className={`glass-panel ${styles.significancePanel}`}>
+          <ShieldCheck size={48} className={styles.significanceIcon} />
+          <h2>{t.home.significanceTitle}</h2>
+          <p>{t.home.significanceDesc}</p>
+        </div>
+      </section>
 
       <section className={styles.diagramSection}>
         <div className={`glass-panel ${styles.diagramContainer}`}>
@@ -71,6 +81,10 @@ export default function Home() {
           </Link>
         ))}
       </section>
+
+      <div style={{ marginTop: '60px' }}>
+        <QuizWidget tool="general" />
+      </div>
 
       <section className={styles.ctaSection}>
         <div className={`glass-panel ${styles.ctaPanel}`}>

@@ -1,124 +1,178 @@
 /* HOME PAGE STYLES */
 
+.significanceSection {
+  margin: 60px 0 80px 0;
+  position: relative;
+}
+
+.significancePanel {
+  padding: 60px;
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(88, 166, 255, 0.05) 0%, rgba(188, 140, 255, 0.05) 100%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.significanceIcon {
+  color: var(--primary-color);
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 15px rgba(88, 166, 255, 0.4));
+}
+
+.significancePanel h2 {
+  font-size: 2.2rem;
+  margin-bottom: 20px;
+  color: var(--heading-color);
+  letter-spacing: -0.5px;
+}
+
+.significancePanel p {
+  color: var(--text-muted);
+  line-height: 1.8;
+  font-size: 1.15rem;
+}
+
+@media (max-width: 900px) {
+  .significancePanel {
+    flex-direction: column;
+    text-align: center;
+    padding: 40px 24px;
+    gap: 32px;
+  }
+  .significancePanel h2 {
+    font-size: 1.8rem;
+  }
+}
+
 .diagramSection {
-  margin: 60px 0;
+  margin: 100px 0;
   position: relative;
 }
 
 .diagramContainer {
-  padding: 40px;
+  padding: 60px 40px;
   text-align: center;
-  overflow: hidden;
   position: relative;
 }
 
 .diagramContainer h2 {
-  font-size: 2.5rem;
-  margin-bottom: 50px;
-  color: #fff;
-  letter-spacing: -0.5px;
+  font-size: 3rem;
+  margin-bottom: 80px;
+  color: var(--heading-color);
+  letter-spacing: -1.5px;
+  background: linear-gradient(180deg, #fff 0%, rgba(255, 255, 255, 0.7) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .processFlow {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 24px;
+  gap: 32px;
   flex-wrap: wrap;
   position: relative;
 }
 
 .processStep {
-  background: rgba(13, 17, 23, 0.7);
-  border: 1px solid var(--border-color);
-  padding: 28px 32px;
-  border-radius: 12px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  padding: 40px 32px;
+  border-radius: 24px;
   position: relative;
-  min-width: 200px;
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  min-width: 260px;
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
 }
 
 .processStep:hover {
-  transform: translateY(-8px) scale(1.02);
+  transform: translateY(-12px);
   border-color: var(--primary-color);
-  box-shadow: 0 10px 30px rgba(88, 166, 255, 0.15), inset 0 0 20px rgba(255, 255, 255, 0.02);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), 0 0 20px rgba(88, 166, 255, 0.1);
 }
 
 .stepNumber {
   position: absolute;
-  top: -20px;
+  top: -24px;
   left: 50%;
   transform: translateX(-50%);
-  width: 40px;
-  height: 40px;
+  width: 48px;
+  height: 48px;
   background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
-  color: #fff;
-  font-weight: 700;
-  font-size: 1.2rem;
-  border-radius: 50%;
+  color: #fff; /* Keep white for gradient buttons */
+  font-weight: 800;
+  font-size: 1.3rem;
+  border-radius: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 15px rgba(188, 140, 255, 0.4);
+  box-shadow: 0 8px 20px rgba(188, 140, 255, 0.4);
   border: 4px solid var(--bg-color);
 }
 
-.processStep:hover .stepNumber {
-  box-shadow: 0 4px 25px rgba(188, 140, 255, 0.6);
-}
-
 .processStep h3 {
-  margin: 16px 0 8px 0;
-  color: #fff;
-  font-size: 1.4rem;
+  margin: 20px 0 12px 0;
+  color: var(--heading-color);
+  font-size: 1.6rem;
+  font-weight: 700;
 }
 
 .processStep p {
   color: var(--text-muted);
-  font-size: 0.95rem;
-  margin-bottom: 16px;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 24px;
 }
 
 .stepTool {
   display: inline-block;
-  padding: 6px 16px;
-  background: rgba(88, 166, 255, 0.1);
-  color: var(--primary-color);
-  border-radius: 20px;
+  padding: 8px 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
+  color: var(--heading-color);
+  border-radius: 100px;
   font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
   text-transform: uppercase;
+  transition: all 0.3s ease;
 }
 
-.arrowIcon {
-  color: rgba(255, 255, 255, 0.2);
-  animation: pulseArrow 2s infinite ease-in-out;
-}
-
-@keyframes pulseArrow {
-  0% { transform: translateX(0); color: rgba(255, 255, 255, 0.2); }
-  50% { transform: translateX(5px); color: var(--primary-color); }
-  100% { transform: translateX(0); color: rgba(255, 255, 255, 0.2); }
+.processStep:hover .stepTool {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  box-shadow: 0 0 15px rgba(88, 166, 255, 0.4);
 }
 
 .toolsGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 24px;
-  margin: 80px 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 28px;
+  margin: 60px 0 100px 0;
 }
 
 .toolCard {
-  padding: 32px;
+  padding: 48px 40px;
   display: flex;
   flex-direction: column;
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
   cursor: pointer;
   text-decoration: none;
   position: relative;
   overflow: hidden;
+  border-radius: 28px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+}
+
+.toolCard:hover {
+  transform: translateY(-15px);
+  border-color: var(--primary-color);
+  box-shadow: 0 40px 80px var(--shadow-color);
 }
 
 .toolCard::before {
@@ -127,95 +181,459 @@
   top: 0;
   left: 0;
   width: 100%;
-  height: 4px;
-  background: linear-gradient(90deg, transparent, transparent);
-  transition: all 0.4s ease;
+  height: 100%;
+  background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.05), transparent);
+  opacity: 0;
+  transition: opacity 0.4s ease;
 }
 
 .toolCard:hover::before {
-  background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
-}
-
-.toolCard:hover {
-  transform: translateY(-8px);
-  border-color: rgba(255, 255, 255, 0.15);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), inset 0 0 30px rgba(255, 255, 255, 0.02);
+  opacity: 1;
 }
 
 .toolIcon {
-  width: 64px;
-  height: 64px;
-  border-radius: 16px;
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 24px;
-  transition: transform 0.3s ease;
+  margin-bottom: 32px;
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
 }
 
 .toolCard:hover .toolIcon {
-  transform: scale(1.1) rotate(5deg);
+  transform: scale(1.15) rotate(8deg);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.3);
 }
 
 .toolCard h2 {
-  color: #fff;
-  margin-bottom: 12px;
-  font-size: 1.5rem;
+  color: var(--heading-color);
+  margin-bottom: 16px;
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
 }
 
 .toolCard p {
   color: var(--text-muted);
   flex-grow: 1;
-  line-height: 1.6;
+  line-height: 1.7;
+  font-size: 1.05rem;
 }
 
 .learnMore {
-  margin-top: 24px;
-  color: var(--text-muted);
-  font-weight: 600;
+  margin-top: 32px;
+  color: var(--primary-color);
+  font-weight: 800;
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 0.95rem;
-  transition: color 0.3s, transform 0.3s;
+  gap: 10px;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
 }
 
 .toolCard:hover .learnMore {
-  color: var(--primary-color);
-  transform: translateX(5px);
+  gap: 16px;
 }
 
 .ctaSection {
-  margin: 100px 0;
+  margin: 120px 0;
 }
 
 .ctaPanel {
-  padding: 60px 40px;
+  padding: 80px 40px;
   text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 24px;
-  background: linear-gradient(135deg, rgba(88, 166, 255, 0.05), rgba(188, 140, 255, 0.05));
-  border: 1px solid rgba(188, 140, 255, 0.2);
-  box-shadow: 0 10px 40px rgba(188, 140, 255, 0.1);
+  border-radius: 32px;
+  background: radial-gradient(circle at center, rgba(88, 166, 255, 0.08) 0%, transparent 70%);
+  border: 1px solid rgba(188, 140, 255, 0.15);
+  position: relative;
+  overflow: hidden;
 }
 
 .ctaIcon {
   color: #3fb950;
-  margin-bottom: 10px;
-  filter: drop-shadow(0 0 10px rgba(63, 185, 80, 0.3));
+  margin-bottom: 20px;
+  filter: drop-shadow(0 0 20px rgba(63, 185, 80, 0.4));
 }
 
 .ctaPanel h2 {
-  font-size: 2.2rem;
-  color: #fff;
+  font-size: clamp(1.6rem, 4vw, 2.8rem);
+  color: var(--heading-color);
+  font-weight: 800;
+  margin-bottom: 16px;
+  letter-spacing: -1px;
 }
 
 .ctaPanel p {
-  color: var(--text-muted);
+  font-size: clamp(1rem, 2vw, 1.2rem);
   max-width: 600px;
-  font-size: 1.1rem;
+  margin: 0 auto 32px auto;
+  color: var(--text-muted);
+}
+
+.layersGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  margin: 40px 0;
+}
+
+.layerCard {
+  padding: 60px 32px 32px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 24px;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 28px;
+  position: relative;
+  overflow: visible;
+  margin-top: 32px; /* Add space for the top overlap */
+}
+
+.layerCard:hover {
+  transform: translateY(-8px);
+  background: var(--glass-highlight, rgba(255, 255, 255, 0.04));
+  border-color: var(--primary-color);
+  box-shadow: 0 20px 50px var(--shadow-color);
+}
+
+.layerCard::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+}
+
+.layerIcon {
+  width: 68px;
+  height: 68px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #0d1117; /* Dark background to match card */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  z-index: 2;
+}
+
+.layerCard:hover .layerIcon {
+  transform: translate(-50%, -60%) scale(1.1) rotate(8deg);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+.layerContent {
+  flex-grow: 1;
+}
+
+.layerHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.layerNumber {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.7;
+}
+
+.layerHeader h3 {
+  font-size: 1.6rem;
+  color: var(--heading-color);
+  font-weight: 800;
+  margin-top: 4px;
+}
+
+.layerDesc {
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.protocolBadge {
+  font-size: 0.85rem;
+  color: #eee;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 14px 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.protocolBadge strong {
+  text-transform: uppercase;
+  font-size: 0.65rem;
+  letter-spacing: 1.2px;
+  color: var(--primary-color);
+  opacity: 0.8;
+}
+
+.visualStack {
+  margin-top: 60px;
+}
+
+.stackDiagram {
+  padding: 40px;
+  text-align: center;
+}
+
+.stackVisual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 48px;
+  perspective: 1000px;
+}
+
+.stackLevel {
+  position: relative;
+  border-radius: 16px;
+  border: 1px solid var(--level-color);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 0;
+  overflow: hidden;
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2), inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+}
+
+.stackLevel:hover {
+  transform: translateY(-8px) scale(1.02);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
+  border-color: var(--primary-color);
+  box-shadow: 0 30px 60px var(--shadow-color), 0 0 30px var(--level-color);
+  z-index: 10;
+}
+
+.stackLevelIcon {
+  display: none; /* Hidden on desktop by default in the diagram bar */
+}
+
+.stackLevelContent {
+  padding: 24px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stackLevelHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stackLevelNumber {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--level-color);
+  opacity: 0.8;
+}
+
+.stackLevelName {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--heading-color);
+  letter-spacing: -0.5px;
+}
+
+.stackLevelDesc {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 4px 0 12px 0;
+  max-width: 80%;
+  opacity: 0.8;
+  transition: opacity 0.3s ease;
+}
+
+.stackLevel:hover .stackLevelDesc {
+  opacity: 1;
+}
+
+.stackLevelProtocols {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 100px;
+  color: var(--heading-color);
+  display: inline-block;
+  align-self: flex-start;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: auto;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .ctaPanel h2 {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .diagramContainer {
+    padding: 24px 16px;
+  }
+  
+  .diagramContainer h2 {
+    font-size: 1.8rem;
+  }
+  
+  .toolsGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .practiceCard {
+    padding: 24px;
+  }
+
+  /* TCP/IP Mobile Refinements */
+  .layersGrid {
+    gap: 40px; /* More space for the top overlap on mobile */
+    margin-top: 60px;
+  }
+
+  .layerCard {
+    padding: 48px 24px 24px 24px;
+    border-radius: 20px;
+  }
+
+  .layerIcon {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+  }
+
+  .layerHeader h3 {
+    font-size: 1.3rem;
+  }
+
+  .layerDesc {
+    font-size: 0.95rem;
+  }
+
+  .visualStack {
+    padding: 0 10px;
+  }
+
+  .stackLevelContent {
+    padding: 16px;
+  }
+
+  .stackLevelName {
+    font-size: 1rem;
+  }
+
+  .stackLevelDesc {
+    font-size: 0.8rem;
+    max-width: 95%;
+  }
+
+  .protocolBadge {
+    padding: 10px 14px;
+  }
+
+  /* Visual Stack Mobile Overhaul */
+  .stackVisual {
+    gap: 48px;
+    margin-top: 60px;
+  }
+
+  .stackLevel {
+    width: 100% !important; /* Full width on mobile */
+    padding: 40px 20px 20px 20px;
+    overflow: visible;
+    text-align: center;
+  }
+
+  .stackLevelIcon {
+    display: flex;
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #0d1117;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+  }
+
+  .stackLevelContent {
+    padding: 0;
+    align-items: center;
+    text-align: center;
+  }
+
+  .stackLevelHeader {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .stackLevelName {
+    font-size: 1.25rem;
+  }
+
+  .stackLevelDesc {
+    font-size: 0.9rem;
+    max-width: 100%;
+    margin: 8px 0 16px 0;
+  }
+
+  .stackLevelProtocols {
+    width: 100%;
+    align-self: stretch;
+    border-radius: 12px;
+    padding: 10px;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    white-space: normal; /* Ensure wrapping */
+    background: rgba(255, 255, 255, 0.03);
+  }
+}
+
+.diagnosticBox {
+  background: rgba(0, 0, 0, 0.2);
+  padding: 20px;
+  border-radius: 8px;
+  margin-top: 24px;
 }
 
 @media (max-width: 900px) {
@@ -242,8 +660,14 @@
 .grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 32px;
-  margin-top: 40px;
+  gap: 28px;
+  margin-top: 32px;
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .contentColumn {
@@ -293,9 +717,9 @@
   padding: 20px 24px;
   border-bottom: 1px solid var(--border-color);
   font-weight: 600;
-  color: #fff;
+  color: var(--heading-color);
   font-size: 1.1rem;
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--glass-highlight, rgba(0, 0, 0, 0.2));
   border-top-left-radius: 16px;
   border-top-right-radius: 16px;
 }
@@ -303,7 +727,7 @@
 /* Simulator Tabs */
 .simTabs {
   display: flex;
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--glass-highlight, rgba(0, 0, 0, 0.3));
   padding: 8px 16px;
   gap: 8px;
   border-bottom: 1px solid var(--border-color);
@@ -323,12 +747,12 @@
 }
 
 .tabBtn:hover {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.05);
+  color: var(--heading-color);
+  background: var(--glass-highlight, rgba(255, 255, 255, 0.05));
 }
 
 .activeTab {
-  color: #fff;
+  color: #fff; /* Keep white on primary bg */
   background: var(--primary-color) !important;
   box-shadow: 0 4px 12px rgba(88, 166, 255, 0.3);
 }
@@ -345,7 +769,7 @@
 /* Best Practices Page Specifics */
 .practicesGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
   gap: 24px;
 }
 
@@ -390,7 +814,7 @@
 .stepNum {
   font-size: 1.2rem;
   font-weight: 600;
-  color: #fff;
+  color: var(--heading-color);
   margin-bottom: 8px;
 }
 
@@ -402,5 +826,64 @@
 @media (max-width: 900px) {
   .grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .toolCard {
+    padding: 32px 24px;
+    border-radius: 20px;
+  }
+  
+  .toolIcon {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+  }
+  
+  .toolCard h2 {
+    font-size: 1.4rem;
+  }
+  
+  .practiceCard {
+    padding: 24px;
+  }
+  
+  .ctaPanel {
+    padding: 50px 20px;
+    border-radius: 24px;
+  }
+  
+  .ctaSection {
+    margin: 60px 0;
+  }
+  
+  .significancePanel {
+    padding: 32px 20px;
+    gap: 24px;
+  }
+  
+  .significancePanel h2 {
+    font-size: 1.5rem;
+  }
+  
+  .significancePanel p {
+    font-size: 1rem;
+  }
+  
+  .diagramContainer {
+    padding: 32px 16px;
+  }
+  
+  .diagramContainer h2 {
+    font-size: 1.8rem;
+    margin-bottom: 50px;
+  }
+  
+  .processStep {
+    padding: 32px 24px;
+    min-width: 100%;
+    border-radius: 20px;
   }
 }

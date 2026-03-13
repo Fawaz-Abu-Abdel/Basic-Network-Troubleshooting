@@ -9,6 +9,8 @@ const en = {
     results: 'My Results',
     admin: 'Admin',
     logout: 'Logout',
+    tcpIp: 'TCP/IP Stack',
+    simulation: 'Simulation',
   },
   login: {
     title: 'Welcome Back',
@@ -40,6 +42,10 @@ const en = {
     tracerouteDesc: 'Trace the path packets take across the network to find bottlenecks.',
     nslookupDesc: 'Query DNS servers to resolve domain names to IP addresses.',
     netstatDesc: 'View active connections, listening ports, and routing tables.',
+    significanceTitle: 'Significance of Troubleshooting',
+    significanceDesc: 'Network troubleshooting is the process of identifying, diagnosing, and resolving issues within a computer network. In today\'s interconnected world, a functional network is the backbone of almost every business and personal activity. Efficient troubleshooting minimizes downtime, ensures data security, and maintains the performance of critical services.',
+    introQuizTitle: 'Introduction to Troubleshooting Quiz',
+    introQuizDesc: 'Test your preliminary knowledge of network troubleshooting concepts before diving into the tools.',
   },
   ping: {
     title: 'Ping — Connectivity Tester',
@@ -57,9 +63,11 @@ const en = {
     success: 'Success',
     timeout: 'Timeout',
     packetLoss: 'Packet Loss',
-    run: 'Run Simulation',
     running: 'Running...',
     quizTitle: 'Test Your Ping Knowledge',
+    exampleTitle: 'Real-World Example: Server Downtime',
+    exampleDesc: 'Imagine a user reports they cannot access the company\'s web server. You start by pinging the server\'s IP address. If you get "Request timed out," you know the server is either offline or unreachable, instantly narrowing down the problem from "website issue" to "connectivity issue."',
+    diagnosticProcess: 'Use ping to check basic reachability. If ping fails, check physical cables, network adapters, and firewall settings.',
   },
   traceroute: {
     title: 'Traceroute — Path Discovery',
@@ -77,9 +85,11 @@ const en = {
     normalRoute: 'Normal Route',
     congestion: 'Congested Hop',
     failure: 'Routing Failure',
-    run: 'Run Simulation',
     running: 'Tracing...',
     quizTitle: 'Test Your Traceroute Knowledge',
+    exampleTitle: 'Real-World Example: Slow Branch Office Connection',
+    exampleDesc: 'A branch office reports extremely slow internet. You run a traceroute to google.com and notice that at hop 5 (an ISP router), the latency jumps from 20ms to 500ms. You have now identified that the bottleneck is with the ISP, not your internal network.',
+    diagnosticProcess: 'Use traceroute to find the exact point of failure or delay in the network path.',
   },
   nslookup: {
     title: 'NSLookup — DNS Query Tool',
@@ -97,9 +107,11 @@ const en = {
     aRecord: 'A Record',
     mxRecord: 'MX Record',
     nxdomain: 'NXDOMAIN Error',
-    run: 'Run Lookup',
     running: 'Querying...',
     quizTitle: 'Test Your DNS Knowledge',
+    exampleTitle: 'Real-World Example: Unreachable Website by Name',
+    exampleDesc: 'Users can access a site via its IP but not its domain name. Running nslookup reveals that the domain name points to an old, incorrect IP address. You now know you need to update the DNS A record.',
+    diagnosticProcess: 'Use nslookup to verify that domain names are correctly mapped to IP addresses.',
   },
   netstat: {
     title: 'Netstat — Network Statistics',
@@ -116,9 +128,11 @@ const en = {
     activeConnections: 'Active Connections',
     listeningPorts: 'Listening Ports',
     suspicious: 'Suspicious Activity',
-    run: 'Run Netstat',
     running: 'Scanning...',
     quizTitle: 'Test Your Netstat Knowledge',
+    exampleTitle: 'Real-World Example: Detecting Malware',
+    exampleDesc: 'You notice your computer is sending a lot of data unexpectedly. You run netstat -an and see an established connection to an unknown foreign IP on port 4444. This helps you identify a potential security breach or malware infection.',
+    diagnosticProcess: 'Use netstat to monitor active connections and ensure only authorized services are communicating.',
   },
   bestPractices: {
     title: 'Network Best Practices',
@@ -148,6 +162,7 @@ const en = {
       { title: 'Step 3: NSLookup the Domain', desc: 'Verify that DNS resolution is working correctly for the target.' },
       { title: 'Step 4: Netstat on Both Ends', desc: 'Check for unexpected connections or blocked ports on local/remote machines.' },
     ],
+    netstatExample: 'Use netstat to monitor active connections and ensure only authorized services are communicating.',
   },
   admin: {
     title: 'Management',
@@ -177,6 +192,8 @@ const en = {
     failedDelete: 'Failed to delete data',
     errorOccurred: 'An error occurred',
     general: 'General',
+    tcpIp: 'TCP/IP',
+    bestPractices: 'Best Practices',
     // User management specific
     userManagement: "User Management",
     addUser: "Add User",
@@ -207,6 +224,80 @@ const en = {
     noQuestions: 'No quiz questions available for this tool yet.',
     question: 'Question',
   },
+  tcpIp: {
+    title: 'TCP/IP Stack Explained',
+    subtitle: 'The TCP/IP model is the conceptual framework for the entire internet. It consists of four layers, each with specific protocols that work together to ensure data is transmitted accurately.',
+    layersTitle: 'The Four Layers',
+    layers: [
+      {
+        name: 'Application Layer',
+        desc: 'The topmost layer that provides network services directly to end-user applications. It is responsible for identifying communication partners, determining resource availability, and synchronizing communication.',
+        protocols: 'HTTP (Web Browsing), HTTPS (Secure Web), DNS (Domain Naming - Translates names to IPs), FTP (File Transfer), SMTP (Standard Email Delivery), SSH (Secure Remote Access)'
+      },
+      {
+        name: 'Transport Layer',
+        desc: 'Manages end-to-end communication, session multiplexing, and error correction. It ensures data reaches the correct application on the target host through port numbers.',
+        protocols: 'TCP (Connection-oriented, reliable delivery with error checking), UDP (Connectionless, fast delivery for real-time video/gaming), Port Numbers (IDs for specific services)'
+      },
+      {
+        name: 'Network Layer',
+        desc: 'Responsible for logical addressing and routing of packets across different networks. It finds the best physical path for data to travel from the source to the final destination.',
+        protocols: 'IP (Logical Addressing/Routing), ICMP (Control & Error Reporting - used by Ping/Traceroute), ARP (Address Resolution - maps IP to MAC)'
+      },
+      {
+        name: 'Link Layer',
+        desc: 'Defines how data is physically sent through the network media. it handles physical addressing (MAC), hardware framing, and error detection at the local network level.',
+        protocols: 'Ethernet (Wired LAN), Wi-Fi (Wireless LAN), MAC Addresses (Permanent hardware IDs), Network Interface Cards (NICs)'
+      }
+    ],
+  },
+  simulation: {
+    title: 'Diagnostic Lab',
+    subtitle: 'Step into the shoes of a network engineer. Diagnose and resolve real-world issues using your digital toolkit.',
+    selectScenario: 'Select a Scenario',
+    scenarios: [
+      {
+        id: 'connectivity',
+        title: 'The Ghost Server',
+        description: 'A critical file server is reported as "down" by the accounting department.',
+        goal: 'Identify if the server is offline or just blocked.',
+        steps: [
+          'Ping the server to check basic reachability.',
+          'Traceroute to see where the connection drops.',
+          'Use Netstat to check if your own machine is even trying to connect.'
+        ],
+        solution: 'The server was reachable but dropping ICMP packets, a Traceroute revealed a misconfigured firewall at the final hop.'
+      },
+      {
+        id: 'dns',
+        title: 'The Identity Crisis',
+        description: 'Users are being redirected to a suspicious login page when visiting "company-vault.com".',
+        goal: 'Verify the DNS integrity and find the malicious IP.',
+        steps: [
+          'Ping the domain to see which IP it resolves to.',
+          'NSLookup to check if the DNS records have been tampered with.',
+          'Traceroute to see if the traffic is being hijacked.'
+        ],
+        solution: 'The DNS cache was poisoned. NSLookup revealed an unauthorized A record pointing to a known malicious IP address.'
+      },
+      {
+        id: 'security',
+        title: 'The Silent Listener',
+        description: 'Your workstation is running slowly and fans are spinning loud. You suspect a data breach.',
+        goal: 'Scan for unauthorized connections and malicious processes.',
+        steps: [
+          'Use Netstat to list all active foreign connections.',
+          'Identify any unusual foreign IPs and high-numbered ports.',
+          'Ping the suspicious IP to see if it responds.'
+        ],
+        solution: 'Netstat identified an ESTABLISHED connection to an unknown IP on port 6666. You have detected a potential backdoor.'
+      }
+    ],
+    startSimulation: 'Start Investigation',
+    nextStep: 'Execute Tool',
+    diagnosisResult: 'Diagnostic Conclusion',
+    issueResolved: 'ISSUE IDENTIFIED'
+  }
 };
 
 export default en;

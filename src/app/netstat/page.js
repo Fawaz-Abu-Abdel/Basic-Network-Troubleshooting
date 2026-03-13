@@ -66,6 +66,10 @@ export default function NetstatPage() {
 
   return (
     <div className="container fade-in">
+      <div className="bg-decoration">
+        <div className="blob blob-1"></div>
+        <div className="blob blob-2"></div>
+      </div>
       <header className="page-header">
         <h1>{t.netstat.title}</h1>
         <p>{t.netstat.subtitle}</p>
@@ -73,11 +77,20 @@ export default function NetstatPage() {
 
       <div className={styles.grid}>
         <div className={styles.contentColumn}>
-          <div className="glass-panel" style={{ padding: '32px' }}>
+          <div className="glass-panel" style={{ padding: '32px', marginBottom: '24px' }}>
             <h2 style={{ marginBottom: '20px', color: 'var(--heading-color)' }}>{t.netstat.whatTitle}</h2>
             <ul className={styles.resultList}>
               {t.netstat.items.map((item, i) => <li key={i}>{item}</li>)}
             </ul>
+          </div>
+
+          <div className="glass-panel" style={{ padding: '32px', borderLeft: '4px solid #ff7b72' }}>
+            <h2 style={{ marginBottom: '16px', color: '#ff7b72' }}>{t.netstat.exampleTitle}</h2>
+            <p style={{ color: 'var(--text-muted)', lineHeight: '1.7', marginBottom: '20px' }}>{t.netstat.exampleDesc}</p>
+            <div className={styles.diagnosticBox}>
+              <h4 style={{ color: 'var(--heading-color)', marginBottom: '8px' }}>Diagnostic Process:</h4>
+              <p style={{ color: 'var(--text-color)' }}>{t.netstat.diagnosticProcess}</p>
+            </div>
           </div>
         </div>
 

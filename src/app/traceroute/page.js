@@ -82,6 +82,10 @@ export default function TraceroutePage() {
 
   return (
     <div className="container fade-in">
+      <div className="bg-decoration">
+        <div className="blob blob-1"></div>
+        <div className="blob blob-2"></div>
+      </div>
       <header className="page-header">
         <h1>{t.traceroute.title}</h1>
         <p>{t.traceroute.subtitle}</p>
@@ -89,11 +93,20 @@ export default function TraceroutePage() {
 
       <div className={styles.grid}>
         <div className={styles.contentColumn}>
-          <div className="glass-panel" style={{ padding: '32px' }}>
+          <div className="glass-panel" style={{ padding: '32px', marginBottom: '24px' }}>
             <h2 style={{ marginBottom: '20px', color: 'var(--heading-color)' }}>{t.traceroute.whatTitle}</h2>
             <ul className={styles.resultList}>
               {t.traceroute.items.map((item, i) => <li key={i}>{item}</li>)}
             </ul>
+          </div>
+
+          <div className="glass-panel" style={{ padding: '32px', borderLeft: '4px solid #bc8cff' }}>
+            <h2 style={{ marginBottom: '16px', color: '#bc8cff' }}>{t.traceroute.exampleTitle}</h2>
+            <p style={{ color: 'var(--text-muted)', lineHeight: '1.7', marginBottom: '20px' }}>{t.traceroute.exampleDesc}</p>
+            <div className={styles.diagnosticBox}>
+              <h4 style={{ color: 'var(--heading-color)', marginBottom: '8px' }}>Diagnostic Process:</h4>
+              <p style={{ color: 'var(--text-color)' }}>{t.traceroute.diagnosticProcess}</p>
+            </div>
           </div>
         </div>
 

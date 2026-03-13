@@ -68,6 +68,10 @@ export default function NSLookupPage() {
 
   return (
     <div className="container fade-in">
+      <div className="bg-decoration">
+        <div className="blob blob-1"></div>
+        <div className="blob blob-2"></div>
+      </div>
       <header className="page-header">
         <h1>{t.nslookup.title}</h1>
         <p>{t.nslookup.subtitle}</p>
@@ -75,11 +79,20 @@ export default function NSLookupPage() {
 
       <div className={styles.grid}>
         <div className={styles.contentColumn}>
-          <div className="glass-panel" style={{ padding: '32px' }}>
+          <div className="glass-panel" style={{ padding: '32px', marginBottom: '24px' }}>
             <h2 style={{ marginBottom: '20px', color: 'var(--heading-color)' }}>{t.nslookup.whatTitle}</h2>
             <ul className={styles.resultList}>
               {t.nslookup.items.map((item, i) => <li key={i}>{item}</li>)}
             </ul>
+          </div>
+
+          <div className="glass-panel" style={{ padding: '32px', borderLeft: '4px solid #3fb950' }}>
+            <h2 style={{ marginBottom: '16px', color: '#3fb950' }}>{t.nslookup.exampleTitle}</h2>
+            <p style={{ color: 'var(--text-muted)', lineHeight: '1.7', marginBottom: '20px' }}>{t.nslookup.exampleDesc}</p>
+            <div className={styles.diagnosticBox}>
+              <h4 style={{ color: 'var(--heading-color)', marginBottom: '8px' }}>Diagnostic Process:</h4>
+              <p style={{ color: 'var(--text-color)' }}>{t.nslookup.diagnosticProcess}</p>
+            </div>
           </div>
         </div>
 

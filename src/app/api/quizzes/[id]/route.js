@@ -1,4 +1,4 @@
-import pool from '@/lib/db-sqlite';
+import { getDb } from '@/lib/db';
 
 export async function PUT(request, { params }) {
   try {
@@ -18,7 +18,8 @@ export async function PUT(request, { params }) {
       WHERE question_id = ?
     `;
 
-    await pool.query(query, [
+    const db = await getDb();
+    await db.run(query, [
       question_text, answer_option_1, answer_option_2, answer_option_3, answer_option_4, correct_answer, tool, id
     ]);
 
@@ -32,8 +33,8 @@ export async function PUT(request, { params }) {
 export async function DELETE(request, { params }) {
   try {
     const id = (await params).id;
-    
-    await pool.query('DELETE FROM QUIZ WHERE question_id = ?', [id]);
+    const db = await getDb();
+    await db.run('DELETE FROM QUIZ WHERE question_id = ?', [id]);
 
     return Response.json({ success: true });
   } catch (error) {
