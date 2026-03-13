@@ -1,0 +1,78 @@
+.terminalContainer {
+  background: var(--terminal-bg, #000);
+  color: var(--terminal-text, #00ff00);
+  font-family: 'Courier New', Courier, monospace;
+  padding: 16px;
+  border-radius: 8px;
+  min-height: 300px;
+  max-height: 400px;
+  overflow-y: auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.8);
+  border: 1px solid var(--border-color);
+}
+
+.history {
+  flex-grow: 1;
+  white-space: pre-wrap;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.inputLine {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.prompt {
+  color: #ffcc00; /* Distinct prompt color */
+  font-weight: bold;
+}
+
+.input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: 1rem;
+  flex-grow: 1;
+  padding: 0;
+  margin: 0;
+}
+
+.cursor {
+  display: inline-block;
+  width: 8px;
+  height: 1rem;
+  background-color: var(--terminal-text);
+  margin-left: 2px;
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.output {
+  margin-top: 4px;
+}
+
+.commandText {
+  color: #fff;
+}
+
+[dir="rtl"] .inputLine {
+  flex-direction: row; /* Keep command left-to-right */
+}
+[dir="rtl"] .history {
+  text-align: left;
+  direction: ltr;
+}
+[dir="rtl"] .input {
+  text-align: left;
+  direction: ltr;
+}

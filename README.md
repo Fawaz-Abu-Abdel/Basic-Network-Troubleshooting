@@ -1,36 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Network Troubleshooting Educational Platform
 
-## Getting Started
+A modern, interactive web application designed to teach and simulate fundamental network troubleshooting tools (Ping, Traceroute, NSLookup, and Netstat). Built with a premium "Luxury UI" aesthetic and full multilingual support.
 
-First, run the development server:
+## 🚀 Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Interactive Simulations**: Real-time simulation of network tool outputs (Ping, Traceroute, DNS lookup, and Port scanning).
+- **Interactive Quizzes**: Test your knowledge after learning each tool.
+- **Admin Dashboard**: Manage quiz questions, users, and view students' performance results.
+- **User Results**: Track personal quiz history and success rates.
+- **Premium UI/UX**: Dark and Light mode support with a sleek, responsive design.
+- **Multilingual**: Fully translated in **English** and **Arabic** (with proper RTL support).
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛠️ Tech Stack
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+- **Framework**: Next.js (App Router)
+- **Styling**: Vanilla CSS Modules (Theme-aware)
+- **Database**: MySQL (via XAMPP)
+- **Icons**: Lucide React
+- **Authentication**: Role-based (Admin/User) via middleware/cookies.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📋 Requirements
 
-## Learn More
+- [Node.js](https://nodejs.org/) (v18 or higher)
+- [XAMPP](https://www.apachefriends.org/index.html) or any MySQL server.
 
-To learn more about Next.js, take a look at the following resources:
+## ⚙️ Setup & Installation
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. **Clone the repository**:
+   ```bash
+   cd network-troubleshooting
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
 
-## Deploy on Vercel
+3. **Configure Environment Variables**:
+   Create a `.env` file in the root directory (or update the existing one):
+   ```env
+   DB_HOST=127.0.0.1
+   DB_USER=root
+   DB_PASSWORD=
+   DB_NAME=network_troubleshooting_db
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+4. **Initialize the Database**:
+   Ensure MySQL is running in XAMPP, then run:
+   ```bash
+   node src/scripts/init-db.js
+   ```
+   *This will create the database, tables, and seed initial data.*
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+5. **Run the Development Server**:
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## 👤 Credentials
+
+| Role | Username | Password |
+| :--- | :--- | :--- |
+| **Admin** | `admin` | `admin123` |
+| **User** | `user` | `user123` |
+
+## 📁 Project Structure
+
+- `/src/app`: Application pages and API routes.
+- `/src/components`: Reusable UI components (QuizWidget, Navigation, etc.).
+- `/src/context`: Theme and Language contexts.
+- `/src/lib`: Database configuration and translation files.
+- `/src/scripts`: Database initialization and seeding scripts.
