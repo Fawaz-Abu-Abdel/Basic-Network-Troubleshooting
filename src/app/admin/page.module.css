@@ -1,5 +1,5 @@
 .adminPanel {
-  padding: 32px;
+  padding: clamp(20px, 3vw, 32px);
   position: relative;
 }
 
@@ -90,6 +90,8 @@
 .tableResponsive {
   overflow-x: auto;
   margin-top: 16px;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 8px;
 }
 
 .table {
@@ -309,5 +311,17 @@
   }
   .scoreGrid {
     grid-template-columns: 1fr;
+  }
+  .panelHeader {
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .table th, .table td {
+    padding: 12px 10px;
+    font-size: 0.88rem;
+  }
+  .truncateText {
+    max-width: 180px;
   }
 }

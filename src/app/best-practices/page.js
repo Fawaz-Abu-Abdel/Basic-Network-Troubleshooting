@@ -3,6 +3,7 @@
 import { ShieldCheck, Server, Search, Activity, Lock } from 'lucide-react';
 import { useLang } from '@/context/LanguageContext';
 import styles from '../page.module.css';
+import QuizWidget from '@/components/QuizWidget';
 
 export default function BestPracticesPage() {
   const { t } = useLang();
@@ -45,6 +46,10 @@ export default function BestPracticesPage() {
           ))}
         </div>
       </section>
+
+      <div style={{ marginTop: '60px' }}>
+        <QuizWidget tool="best-practices" />
+      </div>
     </div>
   );
 }

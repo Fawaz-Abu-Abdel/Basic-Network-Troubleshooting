@@ -80,6 +80,10 @@ export default function PingPage() {
 
   return (
     <div className="container fade-in">
+      <div className="bg-decoration">
+        <div className="blob blob-1"></div>
+        <div className="blob blob-2"></div>
+      </div>
       <header className="page-header">
         <h1>{t.ping.title}</h1>
         <p>{t.ping.subtitle}</p>
@@ -87,11 +91,20 @@ export default function PingPage() {
 
       <div className={styles.grid}>
         <div className={styles.contentColumn}>
-          <div className="glass-panel" style={{ padding: '32px' }}>
+          <div className="glass-panel" style={{ padding: '32px', marginBottom: '24px' }}>
             <h2 style={{ marginBottom: '20px', color: 'var(--heading-color)' }}>{t.ping.whatTitle}</h2>
             <ul className={styles.resultList}>
               {t.ping.items.map((item, i) => <li key={i}>{item}</li>)}
             </ul>
+          </div>
+          
+          <div className="glass-panel" style={{ padding: '32px', borderLeft: '4px solid #58a6ff' }}>
+            <h2 style={{ marginBottom: '16px', color: '#58a6ff' }}>{t.ping.exampleTitle}</h2>
+            <p style={{ color: 'var(--text-muted)', lineHeight: '1.7', marginBottom: '20px' }}>{t.ping.exampleDesc}</p>
+            <div className={styles.diagnosticBox}>
+              <h4 style={{ color: 'var(--heading-color)', marginBottom: '8px' }}>Diagnostic Process:</h4>
+              <p style={{ color: 'var(--text-color)' }}>{t.ping.diagnosticProcess}</p>
+            </div>
           </div>
         </div>
 

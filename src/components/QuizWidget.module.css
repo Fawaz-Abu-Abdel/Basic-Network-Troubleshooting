@@ -1,6 +1,6 @@
 .quizContainer {
-  margin-top: 60px;
-  padding: 40px;
+  margin-top: 40px;
+  padding: clamp(24px, 4vw, 40px);
   position: relative;
   overflow: hidden;
   background: linear-gradient(135deg, var(--glass-bg), rgba(88, 166, 255, 0.03));
@@ -172,5 +172,15 @@
 @media (max-width: 768px) {
   .options {
     grid-template-columns: 1fr;
+  }
+  .quizTitle {
+    font-size: 1.3rem;
+  }
+  .questionText {
+    font-size: 1.1rem;
+  }
+  .option {
+    padding: 14px 18px;
+    font-size: 0.95rem;
   }
 }

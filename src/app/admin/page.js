@@ -66,6 +66,7 @@ function QuizzesTab({ showMessage, t }) {
   const handleInputChange = (e) => { const { name, value } = e.target; setFormData(prev => ({ ...prev, [name]: value })); };
   const startEdit = (q) => { setEditingId(q.question_id); setFormData(q); setIsAdding(false); };
   const cancelEdit = () => { setEditingId(null); setIsAdding(false); setFormData({ question_text: '', answer_option_1: '', answer_option_2: '', answer_option_3: '', answer_option_4: '', correct_answer: '', tool: 'ping' }); };
+  const prepareAdd = () => { setEditingId(null); setFormData({ question_text: '', answer_option_1: '', answer_option_2: '', answer_option_3: '', answer_option_4: '', correct_answer: '', tool: 'ping' }); setIsAdding(true); };
 
   const handleSave = async (e) => {
     e.preventDefault();
@@ -94,7 +95,7 @@ function QuizzesTab({ showMessage, t }) {
       <div className={styles.panelHeader}>
         <h2>{t.admin.dbEntries}</h2>
         {!isAdding && !editingId && (
-          <button className="btn-primary" onClick={() => { setIsAdding(true); cancelEdit(); }} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <button className="btn-primary" onClick={prepareAdd} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <Plus size={16} /> {t.admin.addNew}
           </button>
         )}
@@ -124,6 +125,8 @@ function QuizzesTab({ showMessage, t }) {
                 <option value="traceroute">Traceroute</option>
                 <option value="nslookup">NSLookup</option>
                 <option value="netstat">Netstat</option>
+                <option value="tcp-ip">{t.admin.tcpIp}</option>
+                <option value="best-practices">{t.admin.bestPractices}</option>
                 <option value="general">{t.admin.general}</option>
               </select>
             </div>
@@ -190,6 +193,7 @@ function UsersTab({ showMessage, t }) {
 
   const startEdit = (u) => { setEditingId(u.user_id); setFormData({ username: u.username, password: '', role: u.role }); setIsAdding(false); };
   const cancelEdit = () => { setEditingId(null); setIsAdding(false); setFormData({ username: '', password: '', role: 'user' }); };
+  const prepareAdd = () => { setEditingId(null); setFormData({ username: '', password: '', role: 'user' }); setIsAdding(true); };
 
   const handleSave = async (e) => {
     e.preventDefault();
@@ -219,7 +223,7 @@ function UsersTab({ showMessage, t }) {
       <div className={styles.panelHeader}>
         <h2><Users size={24} style={{ display: 'inline', verticalAlign: 'middle', marginInlineEnd: '10px' }} />{t.admin.userManagement}</h2>
         {!isAdding && !editingId && (
-          <button className="btn-primary" onClick={() => { setIsAdding(true); cancelEdit(); }} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <button className="btn-primary" onClick={prepareAdd} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <UserPlus size={16} /> {t.admin.addUser}
           </button>
         )}
